@@ -1,0 +1,632 @@
+:root {
+    --black-bg: #090909;
+    --dark-card: #141414;
+    --dark-elevated: #1b1b1b;
+    --border-gold: rgba(212, 175, 55, 0.28);
+    --gold: #d4af37;
+    --gold-light: #f3d06b;
+    --text-white: #f7f7f7;
+    --text-muted: #b5ad9d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+}
+
+body {
+    background-color: var(--black-bg);
+    color: var(--text-white);
+    line-height: 1.55;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 18px;
+}
+
+.gold-text {
+    color: var(--gold) !important;
+}
+
+/* ნავიგაცია */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(9, 9, 9, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-gold);
+}
+
+.navbar {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-white);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 26px;
+}
+
+.nav-links a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.25s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: var(--dark-card);
+    border: 1px solid var(--border-gold);
+    color: var(--gold);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Hero სექცია */
+.hero {
+    min-height: 82svh;
+    padding: 48px 18px;
+    background:
+        linear-gradient(180deg, rgba(9, 9, 9, 0.55) 0%, rgba(9, 9, 9, 0.9) 100%),
+        url('images/hero.jpg') center / cover no-repeat;
+    background-color: var(--dark-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 1px solid var(--border-gold);
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background-color: rgba(212, 175, 55, 0.14);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.hero-content h1 {
+    font-size: clamp(1.9rem, 5vw, 3.1rem);
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.hero-subtitle {
+    color: var(--text-muted);
+    font-size: clamp(0.98rem, 2.5vw, 1.15rem);
+    margin-bottom: 20px;
+}
+
+.price-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background-color: rgba(20, 20, 20, 0.9);
+    border: 1px solid var(--gold);
+    margin-bottom: 24px;
+}
+
+.price-pill span {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.price-pill strong {
+    color: var(--gold);
+    font-size: 1.45rem;
+    font-weight: 800;
+}
+
+.price-pill small {
+    color: var(--gold-light);
+    font-size: 0.88rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* ღილაკები */
+.btn-primary {
+    min-height: 48px;
+    padding: 13px 26px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, var(--gold), #b38b1e);
+    color: #090909;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.25s, background 0.25s;
+}
+
+.btn-primary:hover,
+.btn-primary:active {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(212, 175, 55, 0.28);
+}
+
+.btn-outline {
+    min-height: 48px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    border: 1px solid var(--border-gold);
+    background-color: rgba(20, 20, 20, 0.75);
+    color: var(--text-white);
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.25s, color 0.25s;
+}
+
+.btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* სექციები */
+section {
+    padding: 64px 0;
+}
+
+section h2 {
+    text-align: center;
+    font-size: clamp(1.55rem, 4vw, 2.15rem);
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    margin-bottom: 34px;
+}
+
+/* უპირატესობები */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.feature-card {
+    background-color: var(--dark-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 14px;
+    padding: 24px 18px;
+    text-align: center;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+}
+
+.feature-card i {
+    font-size: 1.9rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: var(--text-white);
+}
+
+.feature-card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+/* გალერეა */
+.gallery-section {
+    background-color: var(--dark-card);
+    border-top: 1px solid var(--border-gold);
+    border-bottom: 1px solid var(--border-gold);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.gallery-item {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    background-color: var(--black-bg);
+    border: 1px solid var(--border-gold);
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.gallery-item:hover {
+    transform: scale(1.02);
+    border-color: var(--gold);
+}
+
+/* მოდალი */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background-color: rgba(0, 0, 0, 0.94);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    max-width: 92vw;
+    max-height: 82svh;
+    border-radius: 12px;
+    border: 2px solid var(--gold);
+}
+
+.close-modal {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-gold);
+    background-color: var(--dark-card);
+    color: var(--gold);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* დაჯავშნის ფორმა */
+.booking-form {
+    max-width: 680px;
+    margin: 0 auto;
+    background-color: var(--dark-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    min-height: 48px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-gold);
+    background-color: var(--black-bg);
+    color: var(--text-white);
+    font-size: 1rem; /* 16px+ რომ iOS-ზე ავტო-ზუმი არ გამოიწვიოს */
+    outline: none;
+    color-scheme: dark;
+}
+
+.form-group input:focus {
+    border-color: var(--gold);
+}
+
+/* ფასის კალკულატორი */
+.price-summary {
+    margin: 20px 0;
+    padding: 18px;
+    border-radius: 12px;
+    background-color: var(--black-bg);
+    border: 1px solid var(--gold);
+}
+
+.price-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-gold);
+}
+
+.price-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+}
+
+.price-line strong {
+    color: var(--text-white);
+}
+
+.total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-box span {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+.total-box strong {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--gold);
+}
+
+.booking-message {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* Footer & სოც-ქსელები */
+footer {
+    background-color: #050505;
+    border-top: 1px solid var(--border-gold);
+    padding: 46px 0 32px;
+    text-align: center;
+}
+
+.footer-content h3 {
+    font-size: 1.45rem;
+}
+
+.footer-content h3 span {
+    color: var(--gold);
+}
+
+.footer-content p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 4px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 24px 0;
+}
+
+.social-btn {
+    min-height: 48px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background-color: var(--dark-card);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    transition: all 0.25s;
+}
+
+.social-btn:hover {
+    background-color: var(--gold);
+    color: var(--black-bg);
+}
+
+.copyright {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+/* მობილური ქვედა ზოლი (Default-ად დამალულია დესკტოპზე) */
+.mobile-sticky-bar {
+    display: none;
+}
+
+/* ტაბლეტები და მობილური */
+@media (max-width: 900px) {
+    .features-grid,
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 78px; /* ადგილი ქვედა sticky ზოლისთვის */
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--dark-elevated);
+        border-bottom: 1px solid var(--border-gold);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 15px 18px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    }
+
+    section {
+        padding: 48px 0;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-form {
+        padding: 20px 16px;
+        border-radius: 14px;
+    }
+
+    .social-links {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .social-btn {
+        justify-content: center;
+    }
+
+    .mobile-sticky-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 990;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background-color: rgba(12, 12, 12, 0.96);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--gold);
+    }
+
+    .sticky-price {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+    }
+
+    .sticky-price small {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+    }
+
+    .sticky-price strong {
+        font-size: 1.2rem;
+        color: var(--gold);
+    }
+
+    .sticky-btn {
+        min-height: 44px;
+        padding: 10px 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    .gallery-grid {
+        gap: 10px;
+    }
+
+    .price-pill {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

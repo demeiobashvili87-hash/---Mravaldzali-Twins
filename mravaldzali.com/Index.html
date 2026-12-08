@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0b0b">
+    <title>mravaldzali.twins | კოტეჯი მრავალძალში</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+   <script src="main.js"></script>
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">mravaldzali<span>.twins</span></a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">კოტეჯზე</a></li>
+                <li><a href="#gallery">ფოტოები</a></li>
+                <li><a href="#booking">დაჯავშნა</a></li>
+                <li><a href="#contact">სოც-ქსელები</a></li>
+            </ul>
+
+            <button type="button" class="menu-toggle" id="mobileMenu" aria-label="მენიუს გახსნა">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- მთავარი ბანერი (Hero) -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge"><i class="fas fa-gem"></i> მრავალძალი • რაჭა</span>
+            <h1>სიმშვიდე და კომფორტი მრავალძალში</h1>
+            <p class="hero-subtitle">დაისვენე ბუნებაში მეგობრებთან ან ოჯახთან ერთად</p>
+            <div class="price-pill">
+                <span>ღამე</span>
+                <strong>400 ₾</strong>
+                <small>• უფასო პარკინგი</small>
+            </div>
+            <div class="hero-actions">
+                <a href="#booking" class="btn-primary">დაჯავშნე ახლავე</a>
+                <a href="#gallery" class="btn-outline">ფოტოების ნახვა</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- კოტეჯის უპირატესობები -->
+    <section id="about" class="about container">
+        <h2>რატომ mravaldzali.twins</h2>
+        <p class="subtitle">ყველაფერი მშვიდი და კომფორტული დასვენებისთვის</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-mountain"></i>
+                <h3>პანორამული ხედები</h3>
+                <p>სუფთა მთის ჰაერი და ბუნების ხედები პირდაპირ კოტეჯიდან.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-fire"></i>
+                <h3>მყუდრო გარემო</h3>
+                <p>თბილი ინტერიერი, სიმყუდროვე და სრული განტვირთვა.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-parking"></i>
+                <h3>უფასო პარკინგი</h3>
+                <p>უსაფრთხო და უფასო საპარკინგე ადგილი კოტეჯთან ახლოს.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-wifi"></i>
+                <h3>სრული კომფორტი</h3>
+                <p>Wi-Fi, მოწესრიგებული სივრცე და მშვიდი გარემო.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- გალერეა -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2>ფოტო გალერეა</h2>
+            <p class="subtitle">შეეხე ფოტოს სრულ ეკრანზე სანახავად</p>
+
+            <div class="gallery-grid">
+                <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1715300777735757239/original/e1c93cea-a284-4437-8b23-8850164e75e6.jpeg?im_w=720" height="300" width="300">
+                <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1715300777735757239/original/16016bf5-ef11-4cf2-8a61-e32e0e1ac9b0.jpeg?im_w=720" height="300" width="300">
+                <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1715300777735757239/original/4be2e7ea-bd86-4f58-a7dd-81f5690d57ad.jpeg" height="300" width="300">
+                <img src="https://jwpjkcxxvvhwpiuywaod.supabase.co/storage/v1/object/public/rental-photos/65f8bf47-5e08-4a10-ba04-b185bf388111/1790330374801690.webp" height="300" width="300">
+              
+            </div>
+        </div>
+    </section>
+
+    <!-- ფოტოს გასადიდებელი მოდალი -->
+    <div id="imageModal" class="modal" role="dialog" aria-modal="true">
+        <button type="button" class="close-modal" aria-label="დახურვა">&times;</button>
+        <img class="modal-content" id="modalImg" alt="გადიდებული ფოტო">
+    </div>
+
+    <!-- დაჯავშნა და ფასის კალკულატორი -->
+    <section id="booking" class="booking container">
+        <h2>დაჯავშნე კოტეჯი</h2>
+        <p class="subtitle">აირჩიე თარიღები და ნახე ზუსტი ღირებულება</p>
+
+        <form id="bookingForm" class="booking-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="guestName">სახელი და გვარი</label>
+                    <input type="text" id="guestName" placeholder="ჩაწერე შენი სახელი და გვარი" autocomplete="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="guestPhone">ტელეფონის ნომერი</label>
+                    <input type="tel" id="guestPhone" placeholder="5XX XX XX XX" autocomplete="tel" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="checkIn">შესვლის თარიღი</label>
+                    <input type="date" id="checkIn" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkOut">გასვლის თარიღი</label>
+                    <input type="date" id="checkOut" required>
+                </div>
+            </div>
+
+            <!-- ფასის დეტალური ბლოკი -->
+            <div class="price-summary">
+                <div class="price-rows">
+                    <div class="price-line">
+                        <span>1 ღამის ფასი</span>
+                        <strong>400 ₾</strong>
+                    </div>
+                    <div class="price-line">
+                        <span>პარკინგი</span>
+                        <strong class="gold-text">უფასო</strong>
+                    </div>
+                    <div class="price-line">
+                        <span>ღამეების რაოდენობა</span>
+                        <strong><span id="nightsCount">0</span> (<span id="calcFormula">0 × 400 ₾</span>)</strong>
+                    </div>
+                </div>
+                <div class="total-box">
+                    <span>სულ გადასახდელი</span>
+                    <strong id="totalPrice">0 ₾</strong>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary full-width">
+                <i class="fab fa-whatsapp"></i> ჯავშნის გაგზავნა WhatsApp-ით
+            </button>
+            <p id="bookingMessage" class="booking-message" aria-live="polite"></p>
+        </form>
+    </section>
+
+    <!-- Footer და Instagram / TikTok -->
+    <footer id="contact">
+        <div class="container footer-content">
+            <h3>mravaldzali<span>.twins</span></h3>
+            <p>დასასვენებელი კოტეჯი • მრავალძალი</p>
+
+            <div class="social-links">
+                <!-- ჩასვი შენი Instagram ბმული -->
+                <a href="https://www.instagram.com/mravaldzalitwins?avpt=MTNlN2tidm9tNmFjaw%3D%3D&utm_source=qr
+" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+                <!-- ჩასვი შენი TikTok ბმული -->
+                
+                <a href="https://www.tiktok.com/@mravaldzalitwins?_r=1&_t=ZS-9C3qk80SSb2" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                    <span>TikTok</span>
+                </a>
+                
+                <a href="https://www.facebook.com/share/1AK7vSf1BT/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+                    <i class="fab fa-facebook"></i>
+                    <span>Facebook</span>
+                </a>
+            </div>
+
+            <p class="copyright">&copy; 2026 mravaldzali.twins — ყველა უფლება დაცულია +995 599 92 00 88</p>
+        </div>
+    </footer>
+
+    <!-- მობილური ქვედა სწრაფი ზოლი (მხოლოდ ტელეფონზე ჩანს) -->
+    <div class="mobile-sticky-bar">
+        <div class="sticky-price">
+            <small>1 ღამე</small>
+            <strong>400 ₾</strong>
+        </div>
+        <a href="#booking" class="btn-primary sticky-btn">დაჯავშნა</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
